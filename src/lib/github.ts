@@ -46,7 +46,8 @@ export async function getGitHubData(): Promise<GitHubData | null> {
     if (!userRes.ok || !reposRes.ok) return null;
 
     const user = (await userRes.json()) as { public_repos: number; followers: number; created_at: string };
-    const repos = ((await reposRes.json()) as ApiRepo[]).filter((r) => !r.fork);
+    // Ignora forks e o repositório do README do perfil, que não é um projeto
+    const repos = ((await reposRes.json()) as ApiRepo[]).filter((r) => !r.fork && r.name !== site.githubUser);
 
     const counts = new Map<string, number>();
     for (const r of repos) if (r.language) counts.set(r.language, (counts.get(r.language) ?? 0) + 1);
