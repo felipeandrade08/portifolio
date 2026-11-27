@@ -23,3 +23,12 @@
 .showcase-preview .project-screenshot{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;border:1px solid rgba(140,177,218,.18);border-radius:8px;box-shadow:0 14px 36px rgba(0,0,0,.24);image-rendering:auto}
 .showcase-preview{min-height:260px;aspect-ratio:16/9}
 @media(max-width:680px){.showcase-preview{min-height:190px;padding:10px}}
+
+/* Ajustes visuais */
+html{overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.hero h1{font-size:clamp(40px,4.2vw,60px);letter-spacing:-2.6px}
+.chip-top{top:-22px;right:-10px}
+.showcase-link+.showcase-link{margin-top:0}
+@media(max-width:900px){.hero h1{font-size:48px}}
+@media(max-width:680px){.hero h1{font-size:clamp(38px,10.5vw,54px);letter-spacing:-2px}.floating-chip{display:none}}
