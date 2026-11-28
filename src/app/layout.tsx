@@ -22,17 +22,17 @@ const dmMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Desenvolvedor Full Stack`,
+    default: `${site.name} | Estudante de Desenvolvimento Full Stack`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: ["Felipe Andrade", "desenvolvedor full stack", "estágio em TI", "Next.js", "TypeScript", "portfólio"],
+  keywords: ["Felipe Andrade", "desenvolvimento full stack", "estágio em TI", "Next.js", "TypeScript", "portfólio"],
   authors: [{ name: site.name, url: site.github }],
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: site.url,
-    title: `${site.name} | Desenvolvedor Full Stack`,
+    title: `${site.name} | Estudante de Desenvolvimento Full Stack`,
     description: site.description,
     siteName: site.name,
   },

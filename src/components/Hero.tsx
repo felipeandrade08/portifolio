@@ -25,7 +25,7 @@ export function Hero() {
           <Reveal delay={0.08}>
             <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4rem)] leading-[1.05] font-extrabold tracking-[-0.04em]">
               Olá, eu sou o Felipe.
-              <span className="block text-gradient">Desenvolvedor full stack.</span>
+              <span className="block text-gradient">Futuro desenvolvedor full stack.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.16}>

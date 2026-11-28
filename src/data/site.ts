@@ -1,6 +1,6 @@
 export const site = {
   name: "Felipe Andrade",
-  role: "Desenvolvedor Full Stack em formação",
+  role: "Estudante de desenvolvimento full stack",
   status: "Em busca de estágio em TI",
   location: "Dobrada, SP · Brasil",
   url: "https://portifolio-six-chi-18.vercel.app",
