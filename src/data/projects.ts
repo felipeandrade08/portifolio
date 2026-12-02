@@ -46,6 +46,25 @@ export const projects: Project[] = [
     repo: "https://github.com/felipeandrade08/curriculospro",
   },
   {
+    slug: "leve",
+    name: "Leve",
+    category: "web",
+    area: "Saúde & bem-estar",
+    status: "Publicado",
+    summary:
+      "App de alimentação e hábitos para emagrecer, manter ou ganhar massa. Instalável no celular, grátis, sem cadastro e funciona sem internet.",
+    highlights: [
+      "PWA com service worker: instala no celular e funciona offline",
+      "Cardápios por objetivo, cerca de 80 opções de refeição, receitas e lista de compras automática",
+      "Área de academia com 28 exercícios e boneco 3D em three.js",
+      "Dados salvos só no aparelho, com backup por arquivo e modo família com vários perfis",
+    ],
+    stack: ["JavaScript", "PWA", "three.js", "Vercel"],
+    image: "/projects/leve.webp",
+    live: "https://leve-umber.vercel.app",
+    repo: "https://github.com/felipeandrade08/leve",
+  },
+  {
     slug: "fincontrolpro",
     name: "FinControl Pro",
     category: "web",
