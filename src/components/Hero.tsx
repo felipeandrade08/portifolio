@@ -27,7 +27,7 @@ export function Hero() {
             </p>
           </Enter>
           <SplitHeadline line1="Olá, eu sou o Felipe." line2="Futuro desenvolvedor full stack." />
-          <Enter from="blur" delay={1.0}>
+          <Enter from="blur" delay={0.5}>
             <p className="mt-6 text-lg text-muted sm:text-xl">
               Eu construo <RoleTyper />
             </p>
@@ -36,7 +36,7 @@ export function Hero() {
               com projetos reais no ar, e hoje também estudo infraestrutura e monitoramento.
             </p>
           </Enter>
-          <Enter delay={1.2}>
+          <Enter delay={0.62}>
             <div className="mt-9 flex flex-wrap gap-3">
               <Magnetic><a
                 href="#projetos"
@@ -72,7 +72,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md">
-          <TiltCard delay={0.5}>
+          <TiltCard delay={0.25}>
           <div className="rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur">
             <div className="flex items-center gap-4">
               <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-line">
@@ -98,7 +98,7 @@ export function Hero() {
             </dl>
           </div>
           </TiltCard>
-          <Enter from="up" delay={0.9} className="relative mt-4 sm:-mr-8 sm:ml-10">
+          <Enter from="up" delay={0.45} className="relative mt-4 sm:-mr-8 sm:ml-10">
             <TerminalCard />
           </Enter>
         </div>

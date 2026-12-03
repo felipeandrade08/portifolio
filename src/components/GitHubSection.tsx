@@ -3,6 +3,8 @@ import { getGitHubData } from "@/lib/github";
 import { site } from "@/data/site";
 import { Reveal } from "./Reveal";
 import { SpotlightCard } from "./SpotlightCard";
+import { CountUp } from "./fx/CountUp";
+import { GrowBar } from "./fx/GrowBar";
 
 const dateFmt = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "America/Sao_Paulo" });
 const yearFmt = new Intl.DateTimeFormat("pt-BR", { year: "numeric", timeZone: "America/Sao_Paulo" });
@@ -23,9 +25,9 @@ export async function GitHubSection() {
 
   const total = data.languages.reduce((s, l) => s + l.count, 0) || 1;
   const stats = [
-    { label: "Repositórios públicos", value: String(data.publicRepos) },
-    { label: "Linguagens usadas", value: String(data.languages.length) },
-    { label: "No GitHub desde", value: yearFmt.format(new Date(data.since)) },
+    { label: "Repositórios públicos", value: data.publicRepos },
+    { label: "Linguagens usadas", value: data.languages.length },
+    { label: "No GitHub desde", value: Number(yearFmt.format(new Date(data.since))) },
   ];
 
   return (
@@ -34,18 +36,16 @@ export async function GitHubSection() {
         <div className="grid grid-cols-3 gap-3">
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-line bg-surface/60 p-5">
-              <p className="text-3xl font-extrabold text-gradient">{s.value}</p>
+              <p className="text-3xl font-extrabold text-gradient">
+                <CountUp value={s.value} />
+              </p>
               <p className="mt-1 text-xs leading-snug text-muted">{s.label}</p>
             </div>
           ))}
         </div>
         <div className="rounded-2xl border border-line bg-surface/60 p-6">
           <h3 className="font-mono text-xs tracking-[0.15em] text-muted">LINGUAGENS DOS MEUS REPOSITÓRIOS</h3>
-          <div className="mt-5 flex h-2.5 overflow-hidden rounded-full bg-bg" aria-hidden>
-            {data.languages.map((l, i) => (
-              <span key={l.name} style={{ width: `${(l.count / total) * 100}%`, opacity: 1 - i * 0.13 }} className="bg-gradient-to-r from-cyan to-blue" />
-            ))}
-          </div>
+          <GrowBar parts={data.languages.map((l) => ({ name: l.name, pct: (l.count / total) * 100 }))} />
           <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
             {data.languages.map((l) => (
               <li key={l.name} className="flex justify-between">

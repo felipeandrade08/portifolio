@@ -33,9 +33,9 @@ export function TerminalCard() {
     const atStart = typed === acc;
     let wait: number;
     let step = 1;
-    if (cur.prompt) wait = atStart ? (typed === 0 ? 900 : 380) : 55;
+    if (cur.prompt) wait = atStart ? (typed === 0 ? 450 : 260) : 40;
     else {
-      wait = 140; // a resposta aparece inteira
+      wait = 110; // a resposta aparece inteira
       step = cur.text.length;
     }
     const t = setTimeout(() => setTyped((v) => Math.min(total, v + step)), wait);

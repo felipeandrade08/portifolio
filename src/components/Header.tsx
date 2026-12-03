@@ -26,7 +26,7 @@ export function Header() {
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={ready ? { y: 0, opacity: 1 } : undefined}
-      transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}

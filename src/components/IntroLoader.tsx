@@ -27,9 +27,12 @@ export function IntroLoader() {
   useEffect(() => {
     if (skipped) return;
     document.documentElement.style.overflow = "hidden";
-    const counter = animate(count, 100, { duration: 1.7, ease: [0.65, 0, 0.35, 1] });
-    const t1 = setTimeout(() => setPhase("logo"), 1750);
-    const t2 = setTimeout(() => open(), 2450);
+    // A intro dura ~1,3s contados desde o início do carregamento: se o JS demorou, ela encurta.
+    const elapsed = performance.now() / 1000;
+    const countDur = Math.max(0.35, 0.9 - elapsed);
+    const counter = animate(count, 100, { duration: countDur, ease: [0.65, 0, 0.35, 1] });
+    const t1 = setTimeout(() => setPhase("logo"), countDur * 1000);
+    const t2 = setTimeout(() => open(), countDur * 1000 + 380);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && open();
     window.addEventListener("keydown", onKey);
     return () => {
@@ -60,7 +63,7 @@ export function IntroLoader() {
           aria-hidden
           className={`absolute inset-x-0 h-1/2 bg-bg ${half === "top" ? "top-0" : "bottom-0"}`}
           animate={opening ? { y: half === "top" ? "-100%" : "100%" } : { y: 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
+          transition={{ duration: 0.75, ease: EASE }}
           onAnimationComplete={() => opening && half === "top" && setPhase("gone")}
         />
       ))}
@@ -92,7 +95,7 @@ export function IntroLoader() {
                   className="flex items-baseline text-7xl font-extrabold tracking-[-0.06em] sm:text-8xl"
                   initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <motion.span initial={{ x: 18 }} animate={{ x: phase === "logo" ? 0 : 18 }} transition={{ type: "spring", bounce: 0.5 }}>
                     F
@@ -101,7 +104,7 @@ export function IntroLoader() {
                     className="text-cyan"
                     initial={{ scale: 0 }}
                     animate={{ scale: phase === "logo" ? [0, 1.6, 1] : 0 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.35 }}
                     style={{ textShadow: "0 0 24px rgb(85 216 244 / 0.9)" }}
                   >
                     .
@@ -120,7 +123,7 @@ export function IntroLoader() {
                     className="flex justify-between text-muted"
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.25 + i * 0.32, duration: 0.25 }}
+                    transition={{ delay: 0.05 + i * 0.12, duration: 0.2 }}
                   >
                     <span>
                       <span className="text-green">❯</span> {l}
@@ -129,7 +132,7 @@ export function IntroLoader() {
                       className={i === bootLines.length - 1 ? "text-cyan" : "text-green"}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      transition={{ delay: 0.5 + i * 0.32 }}
+                      transition={{ delay: 0.15 + i * 0.12 }}
                     >
                       {i === bootLines.length - 1 ? "●" : "✓"}
                     </motion.span>

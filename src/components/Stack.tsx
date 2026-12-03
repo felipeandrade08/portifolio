@@ -2,6 +2,7 @@ import { stack, tools } from "@/data/stack";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { SpotlightCard } from "./SpotlightCard";
+import { StaggerList } from "./fx/StaggerList";
 
 export function Stack() {
   return (
@@ -27,13 +28,11 @@ export function Stack() {
                     </span>
                   )}
                 </div>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {g.items.map((t) => (
-                    <li key={t} className="rounded-lg border border-line bg-bg/50 px-3 py-1.5 font-mono text-xs text-text/90">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                <StaggerList
+                  items={g.items}
+                  className="mt-6 flex flex-wrap gap-2"
+                  itemClassName="cursor-default rounded-lg border border-line bg-bg/50 px-3 py-1.5 font-mono text-xs text-text/90"
+                />
               </SpotlightCard>
             </Reveal>
           ))}

@@ -12,6 +12,7 @@ import { Projects } from "@/components/Projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stack } from "@/components/Stack";
+import { TechMarquee } from "@/components/TechMarquee";
 import { site } from "@/data/site";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <CommandPalette />
       <main id="conteudo">
         <Hero />
+        <TechMarquee />
         <About />
         <Stack />
 

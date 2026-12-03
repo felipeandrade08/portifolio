@@ -81,10 +81,11 @@ export function Projects() {
             <motion.li
               key={p.slug}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 50, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className={p.featured && filter === "todos" ? "md:col-span-2" : ""}
             >
               <SpotlightCard className="group h-full overflow-hidden rounded-2xl border border-line bg-surface/60 transition hover:border-cyan/30">
@@ -95,7 +96,24 @@ export function Projects() {
                   aria-label={`Ver detalhes de ${p.name}`}
                 >
                   <div className={`relative overflow-hidden border-b border-line bg-bg ${p.featured && filter === "todos" ? "aspect-[16/9] md:aspect-auto md:min-h-80 md:border-r md:border-b-0" : "aspect-[16/9]"}`}>
-                    <Cover project={p} className="transition duration-700 group-hover:scale-[1.04]" />
+                    <motion.div
+                      className="absolute inset-0"
+                      initial={{ scale: 1.15 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Cover project={p} className="transition duration-700 group-hover:scale-[1.04]" />
+                    </motion.div>
+                    {/* Cortina que sobe revelando a imagem (não recorta a imagem, para o carregamento preguiçoso funcionar) */}
+                    <motion.div
+                      aria-hidden
+                      className="absolute inset-0 z-10 origin-top bg-surface-2"
+                      initial={{ scaleY: 1 }}
+                      whileInView={{ scaleY: 0 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{ duration: 1, ease: [0.65, 0, 0.35, 1], delay: 0.15 }}
+                    />
                   </div>
                   <div className="p-6 sm:p-7">
                     <div className="flex items-center justify-between gap-3">
