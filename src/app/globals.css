@@ -108,7 +108,18 @@ body {
   display: none;
 }
 #intro {
-  animation: intro-failsafe 0s linear 8s forwards;
+  animation: intro-failsafe 0s linear 4s forwards;
+}
+/* Rede de segurança: se o celular travar as animações de entrada, o conteúdo aparece mesmo assim.
+   Animações CSS têm prioridade sobre o estilo inline do motion. */
+.enter-anim {
+  animation: enter-failsafe 0.4s ease-out 4.5s forwards;
+}
+@keyframes enter-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes intro-failsafe {
   to {

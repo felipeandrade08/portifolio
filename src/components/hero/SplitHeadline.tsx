@@ -25,7 +25,7 @@ export function SplitHeadline({ line1, line2 }: { line1: string; line2: string }
               return (
                 <span key={ci} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                   <motion.span
-                    className="inline-block"
+                    className="enter-anim inline-block"
                     initial={reduce ? false : { y: "110%", rotate: 8, opacity: 0 }}
                     animate={ready ? { y: "0%", rotate: 0, opacity: 1 } : undefined}
                     transition={{ duration: 0.7, delay: 0.05 + i * 0.018, ease: EASE }}
@@ -38,25 +38,20 @@ export function SplitHeadline({ line1, line2 }: { line1: string; line2: string }
           </span>
         ))}
       </span>
-      <span aria-hidden className="relative block">
-        <motion.span
-          className="block text-gradient"
-          initial={reduce ? false : { clipPath: "inset(0 100% 0 0)", filter: "blur(6px)" }}
-          animate={ready ? { clipPath: "inset(0 0% 0 0)", filter: "blur(0px)" } : undefined}
-          transition={{ duration: 0.8, delay: 0.15 + n * 0.018, ease: [0.65, 0, 0.35, 1] }}
-        >
-          {/* espaço fixo antes da última palavra para ela não ficar sozinha na linha */}
-          {line2.replace(/ (\S+)$/, "\u00a0$1")}
-        </motion.span>
-        {/* Feixe de luz que corre junto com a revelação */}
-        {!reduce && (
-          <motion.span
-            className="pointer-events-none absolute top-0 bottom-0 w-12 -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan/50 to-transparent blur-md"
-            initial={{ left: "0%", opacity: 0 }}
-            animate={ready ? { left: ["0%", "100%"], opacity: [0, 1, 0] } : undefined}
-            transition={{ duration: 0.8, delay: 0.15 + n * 0.018, ease: [0.65, 0, 0.35, 1] }}
-          />
-        )}
+      <span aria-hidden className="block">
+        {/* 2ª linha: palavras sobem; só transform e opacidade (leve no iPhone) */}
+        {line2.replace(/ (\S+)$/, "\u00a0$1").split(" ").map((w, i, arr) => (
+          <span key={i} className={`inline-block overflow-hidden pb-[0.08em] align-bottom ${i < arr.length - 1 ? "mr-[0.25em]" : ""}`}>
+            <motion.span
+              className="enter-anim text-gradient inline-block"
+              initial={reduce ? false : { y: "110%", opacity: 0 }}
+              animate={ready ? { y: "0%", opacity: 1 } : undefined}
+              transition={{ duration: 0.7, delay: 0.15 + n * 0.018 + i * 0.07, ease: EASE }}
+            >
+              {w}
+            </motion.span>
+          </span>
+        ))}
       </span>
     </h1>
   );

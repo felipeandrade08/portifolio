@@ -75,7 +75,7 @@ export function Hero() {
 
         <div className="relative mx-auto w-full max-w-md">
           <TiltCard delay={0.25}>
-          <div className="rounded-2xl border border-line bg-surface/80 p-6 backdrop-blur">
+          <div className="rounded-2xl border border-line bg-surface/90 p-6 sm:backdrop-blur">
             <div className="flex items-center gap-4">
               <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-line">
                 <Image src="/foto.webp" alt={`Foto de ${site.name}`} fill sizes="80px" className="object-cover object-top" priority />

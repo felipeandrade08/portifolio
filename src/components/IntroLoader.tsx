@@ -84,7 +84,7 @@ export function IntroLoader() {
             key="content"
             aria-hidden
             className="absolute inset-0 grid place-items-center"
-            exit={{ opacity: 0, scale: 1.04, filter: "blur(8px)" }}
+            exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.35 }}
           >
             <div aria-hidden className="grid-bg absolute inset-0 opacity-60" />
@@ -93,8 +93,8 @@ export function IntroLoader() {
               <div className="relative mb-10 h-24">
                 <motion.div
                   className="flex items-baseline text-7xl font-extrabold tracking-[-0.06em] sm:text-8xl"
-                  initial={{ opacity: 0, y: 20, filter: "blur(12px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <motion.span initial={{ x: 18 }} animate={{ x: phase === "logo" ? 0 : 18 }} transition={{ type: "spring", bounce: 0.5 }}>

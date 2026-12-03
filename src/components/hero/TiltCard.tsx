@@ -28,6 +28,7 @@ export function TiltCard({ children, className, delay = 0 }: { children: ReactNo
   return (
     <div style={{ perspective: 1100 }} className={className}>
       <motion.div
+        className="enter-anim"
         initial={reduce ? false : { opacity: 0, rotateY: -28, rotateX: 10, y: 40, scale: 0.94 }}
         animate={ready ? { opacity: 1, rotateY: 0, rotateX: 0, y: 0, scale: 1 } : undefined}
         transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}

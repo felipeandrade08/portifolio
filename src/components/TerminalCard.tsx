@@ -53,7 +53,7 @@ export function TerminalCard() {
     .filter((l): l is NonNullable<typeof l> => l !== null);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-[#0a111d]/95 shadow-2xl shadow-black/40 backdrop-blur">
+    <div className="overflow-hidden rounded-xl border border-line bg-[#0a111d] shadow-2xl shadow-black/40">
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />

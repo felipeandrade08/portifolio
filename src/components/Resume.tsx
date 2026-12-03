@@ -180,8 +180,8 @@ function Timeline() {
                 key={i}
                 className="relative"
                 variants={{
-                  hidden: { opacity: 0, x: -24, filter: "blur(6px)" },
-                  show: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: EASE } },
+                  hidden: { opacity: 0, x: -24 },
+                  show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE } },
                   exit: { opacity: 0, x: 24, transition: { duration: 0.2 } },
                 }}
               >

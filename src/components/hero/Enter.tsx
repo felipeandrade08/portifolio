@@ -6,7 +6,7 @@ import { useIntroDone } from "@/lib/intro";
 
 const variants: Record<string, TargetAndTransition> = {
   up: { opacity: 0, y: 28 },
-  blur: { opacity: 0, y: 16, filter: "blur(10px)" },
+  blur: { opacity: 0, y: 16 },
   scale: { opacity: 0, scale: 0.92 },
 };
 
@@ -26,10 +26,10 @@ export function Enter({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      className={className}
+      className={`enter-anim ${className ?? ""}`}
       initial={reduce ? false : variants[from]}
-      animate={ready ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : undefined}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
