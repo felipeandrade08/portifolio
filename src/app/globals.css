@@ -81,6 +81,20 @@ body {
   }
 }
 
+/* Intro: escondida quando já foi vista nesta sessão; some sozinha se o JS falhar */
+[data-intro="skip"] #intro {
+  display: none;
+}
+#intro {
+  animation: intro-failsafe 0s linear 8s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

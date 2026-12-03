@@ -4,10 +4,12 @@ import { Command, Menu, X } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/data/site";
+import { useIntroDone } from "@/lib/intro";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const ready = useIntroDone();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
@@ -21,7 +23,10 @@ export function Header() {
   const openPalette = () => window.dispatchEvent(new Event("open-command"));
 
   return (
-    <header
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={ready ? { y: 0, opacity: 1 } : undefined}
+      transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
@@ -96,6 +101,6 @@ export function Header() {
         style={{ scaleX: progress }}
         className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-gradient-to-r from-cyan to-blue"
       />
-    </header>
+    </motion.header>
   );
 }

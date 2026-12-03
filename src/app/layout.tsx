@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/data/site";
+import { introSkipScript } from "@/lib/intro-script";
 import "./globals.css";
 
 // Fontes servidas pelo próprio site (sem depender do Google Fonts)
@@ -45,7 +46,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${manrope.variable} ${dmMono.variable} antialiased`}>
+    <html lang="pt-BR" className={`${manrope.variable} ${dmMono.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
+        <noscript>
+          <style>{`#intro{display:none}`}</style>
+        </noscript>
+      </head>
       <body className="min-h-screen font-sans">{children}</body>
     </html>
   );

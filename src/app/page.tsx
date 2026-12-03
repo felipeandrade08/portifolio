@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { GitHubSection, GitHubSkeleton } from "@/components/GitHubSection";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { IntroLoader } from "@/components/IntroLoader";
 import { Projects } from "@/components/Projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -19,6 +20,7 @@ export default function Home() {
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-text focus:px-4 focus:py-2 focus:text-bg">
         Pular para o conteúdo
       </a>
+      <IntroLoader />
       <Header />
       <CommandPalette />
       <main id="conteudo">
