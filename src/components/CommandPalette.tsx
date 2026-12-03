@@ -31,6 +31,29 @@ export function CommandPalette() {
     };
     return [
       ...navLinks.map((l) => ({ id: l.href, label: `Ir para ${l.label}`, hint: "Seção", icon: "go" as const, run: go(l.href) })),
+      {
+        id: "cv-view",
+        label: "Ver meu currículo",
+        hint: "Currículo",
+        icon: "go" as const,
+        run: () => {
+          close();
+          window.dispatchEvent(new Event("open-resume"));
+        },
+      },
+      {
+        id: "cv-pdf",
+        label: "Baixar currículo (PDF)",
+        hint: "Currículo",
+        icon: "link" as const,
+        run: () => {
+          close();
+          const a = document.createElement("a");
+          a.href = "/curriculo/Felipe_Silva_Andrade_Curriculo.pdf";
+          a.download = "";
+          a.click();
+        },
+      },
       { id: "gh", label: "Abrir GitHub", hint: "Link", icon: "link", run: link(site.github) },
       { id: "in", label: "Abrir LinkedIn", hint: "Link", icon: "link", run: link(site.linkedin) },
       { id: "cv", label: "Abrir CurrículosPRO (site no ar)", hint: "Projeto", icon: "link", run: link("https://www.curriculospro.site") },

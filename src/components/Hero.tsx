@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "@/data/site";
 import { HeroGlow } from "./HeroGlow";
+import { ResumeButton } from "./ResumeButton";
 import { Enter } from "./hero/Enter";
 import { HeroBackdrop } from "./hero/HeroBackdrop";
 import { Magnetic } from "./hero/Magnetic";
@@ -60,6 +61,7 @@ export function Hero() {
               >
                 LinkedIn <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </a></Magnetic>
+              <Magnetic><ResumeButton className="inline-flex items-center gap-2 rounded-xl border border-cyan/30 bg-cyan/5 px-6 py-3.5 font-bold text-cyan transition hover:border-cyan/60 hover:bg-cyan/10" /></Magnetic>
             </div>
             <p className="mt-7 flex items-center gap-2 font-mono text-xs text-muted">
               <MapPin className="size-3.5" aria-hidden /> {site.location}

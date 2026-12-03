@@ -10,6 +10,8 @@ import { Hero } from "@/components/Hero";
 import { IntroLoader } from "@/components/IntroLoader";
 import { Projects } from "@/components/Projects";
 import { Reveal } from "@/components/Reveal";
+import { Resume } from "@/components/Resume";
+import { CustomCursor } from "@/components/fx/CustomCursor";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Stack } from "@/components/Stack";
 import { TechMarquee } from "@/components/TechMarquee";
@@ -24,6 +26,7 @@ export default function Home() {
       <IntroLoader />
       <Header />
       <CommandPalette />
+      <CustomCursor />
       <main id="conteudo">
         <Hero />
         <TechMarquee />
@@ -35,9 +38,16 @@ export default function Home() {
           <Projects />
         </section>
 
+        <section id="curriculo" className="border-t border-line">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
+            <SectionHeading index="04 / CURRÍCULO" title="Minha trajetória." subtitle="Veja, baixe ou imprima." />
+            <Resume />
+          </div>
+        </section>
+
         <section id="github" className="border-y border-line bg-surface/30">
           <div className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
-            <SectionHeading index="04 / GITHUB AO VIVO" title="O que ando construindo." subtitle="Dados direto da API do GitHub." />
+            <SectionHeading index="05 / GITHUB AO VIVO" title="O que ando construindo." subtitle="Dados direto da API do GitHub." />
             <Suspense fallback={<GitHubSkeleton />}>
               <GitHubSection />
             </Suspense>
@@ -47,7 +57,7 @@ export default function Home() {
         <section id="contato" className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <SectionHeading index="05 / CONTATO" title="Tem uma vaga ou ideia?" subtitle="Vamos conversar." />
+              <SectionHeading index="06 / CONTATO" title="Tem uma vaga ou ideia?" subtitle="Vamos conversar." />
               <Reveal className="-mt-4 space-y-4 text-muted">
                 <p className="leading-relaxed">Estou em busca de estágio em TI e aberto a boas conversas sobre tecnologia. Respondo rápido.</p>
                 <div className="flex flex-col gap-3 pt-2">
