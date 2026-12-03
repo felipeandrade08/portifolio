@@ -9,7 +9,7 @@ export const site = {
   githubUser: "felipeandrade08",
   linkedin: "https://www.linkedin.com/in/felipe-andrade-0331b9205/",
   description:
-    "Estudante de Análise e Desenvolvimento de Sistemas em busca de estágio em TI. Desenvolvo aplicações web completas e estudo infraestrutura e monitoramento.",
+    "Estudante de Análise e Desenvolvimento de Sistemas em busca de estágio em TI. Em fase de aprendizado, pratico desenvolvimento web em projetos pessoais e estudo infraestrutura e monitoramento.",
 } as const;
 
 export const navLinks = [

@@ -30,11 +30,11 @@ export function Hero() {
           <SplitHeadline line1="Olá, eu sou o Felipe." line2="Futuro desenvolvedor full stack." />
           <Enter from="blur" delay={0.5}>
             <p className="mt-6 text-lg text-muted sm:text-xl">
-              Eu construo <RoleTyper />
+              Estou aprendendo a criar <RoleTyper />
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-muted">
-              Estudante de Análise e Desenvolvimento de Sistemas na Estácio. Crio aplicações do banco de dados à interface,
-              com projetos reais no ar, e hoje também estudo infraestrutura e monitoramento.
+              Estudante de Análise e Desenvolvimento de Sistemas na Estácio, em fase de aprendizado. Pratico desenvolvimento web em projetos pessoais,
+              alguns já no ar, e hoje também estudo infraestrutura e monitoramento.
             </p>
           </Enter>
           <Enter delay={0.62}>
